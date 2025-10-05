@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Untuk Dila Taha 💜</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #7b2ff7, #9c27b0, #c471ed);
+      color: white;
+      height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    /* --- LOGIN PAGE --- */
+    .login-box {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 40px 50px;
+      border-radius: 20px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(10px);
+      animation: fadeIn 1.5s ease;
+      text-align: center;
+      width: 320px;
+    }
+
+    .login-box h2 {
+      margin-bottom: 25px;
+      color: #fff;
+      text-shadow: 0 0 12px #d8b4fe;
+    }
+
+    .login-box input {
+      width: 90%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: none;
+      border-radius: 10px;
+      outline: none;
+      font-size: 16px;
+      text-align: center;
+    }
+
+    .login-box button {
+      background: linear-gradient(45deg, #9c27b0, #ba68c8);
+      border: none;
+      padding: 10px 25px;
+      color: white;
+      font-size: 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.3s ease;
+      box-shadow: 0 4px 15px rgba(156, 39, 176, 0.6);
+    }
+
+    .login-box button:hover {
+      transform: scale(1.05);
+    }
+
+    .error {
+      color: #ffb6c1;
+      font-size: 14px;
+      margin-top: 8px;
+    }
+
+    /* --- MAIN PAGE --- */
+    .container {
+      background: rgba(255, 255, 255, 0.12);
+      padding: 50px 60px;
+      border-radius: 25px;
+      box-shadow: 0 8px 35px rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(10px);
+      z-index: 2;
+      animation: fadeIn 1.5s ease;
+      max-width: 90%;
+      margin-top: 80px;
+      display: none;
+    }
+
+    h1 {
+      font-size: 2.3em;
+      color: #ffffff;
+      text-shadow: 0 0 15px #d8b4fe;
+    }
+
+    .subtitle {
+      font-size: 1.1em;
+      color: #e5d4ff;
+      margin-bottom: 25px;
+    }
+
+    button {
+      background: linear-gradient(45deg, #9c27b0, #ba68c8);
+      border: none;
+      padding: 14px 30px;
+      font-size: 18px;
+      color: white;
+      border-radius: 12px;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    .hidden { display: none; }
+
+    #message {
+      margin-top: 25px;
+      animation: fadeIn 1.5s ease;
+    }
+
+    #typeText {
+      font-size: 22px;
+      line-height: 1.6;
+      color: #fff;
+      text-shadow: 0 0 10px #e1bee7;
+      min-height: 80px;
+      white-space: pre-line;
+    }
+
+    .final-msg {
+      font-size: 18px;
+      margin-top: 15px;
+      color: #f3e5f5;
+      opacity: 0.9;
+    }
+
+    .album {
+      margin-top: 40px;
+    }
+
+    .album h3 {
+      color: #f3e5f5;
+      font-size: 22px;
+      margin-bottom: 15px;
+      text-shadow: 0 0 10px #d8b4fe;
+    }
+
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .gallery img {
+      width: 250px;
+      height: 170px;
+      object-fit: cover;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(156, 39, 176, 0.4);
+      transition: all 0.4s ease;
+      border: 2px solid rgba(255,255,255,0.2);
+    }
+
+    .gallery img:hover {
+      transform: scale(1.1);
+      box-shadow: 0 10px 25px rgba(186, 104, 200, 0.8);
+    }
+
+    footer {
+      position: relative;
+      bottom: 0;
+      font-size: 14px;
+      color: #e1bee7;
+      text-shadow: 0 0 8px #ba68c8;
+      z-index: 2;
+      margin-top: 60px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    #heartsCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .spotify-player {
+      margin-top: 25px;
+      display: flex;
+      justify-content: center;
+    }
+
+    iframe.spotify {
+      border-radius: 12px;
+      width: 300px;
+      height: 80px;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="heartsCanvas"></canvas>
+
+  <!-- 🔐 LOGIN PAGE -->
+  <div class="login-box" id="loginBox">
+    <h2>Login Dulu 💜</h2>
+    <input type="text" id="username" placeholder="Masukkan nama kamu">
+    <input type="password" id="password" placeholder="Masukkan password">
+    <button id="loginBtn">Masuk</button>
+    <p class="error" id="errorMsg"></p>
+  </div>
+
+  <!-- 💖 MAIN PAGE -->
+  <div class="container" id="mainPage">
+    <h1>Hai Sayangku 💜</h1>
+    <p class="subtitle">Website ini aku buat khusus untuk <b>Dila Taha</b> 😘</p>
+
+    <button id="loveBtn">Mulai 💞</button>
+
+    <div id="message" class="hidden">
+      <h2 id="typeText"></h2>
+      <p class="final-msg">Selalu ingat ya... kamu satu-satunya di hati aku 💫</p>
+
+      <!-- 🎵 Spotify Player -->
+      <div class="spotify-player">
+        <iframe id="spotifyFrame" class="spotify" 
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+      </div>
+
+      <div class="album">
+        <h3>Album Kenangan Kita 📸</h3>
+        <div class="gallery">
+          <img src="d:\bodo♡\IMG-20250222-WA0030.jpg" alt="Foto 1">
+          <img src="d:\bodo♡\IMG-20250222-WA0038.jpg" alt="Foto 2">
+          <img src="d:\bodo♡\IMG-20250224-WA0001.jpg" alt="Foto 3">
+          <img src="d:\bodo♡\IMG-20250422-WA0027.jpg" alt="Foto 4">
+          <img src="d:\bodo♡\IMG-20250406-WA0008.jpg" alt="Foto 5">
+          <img src="d:\bodo♡\IMG-20250520-WA0004.jpg" alt="Foto 6">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 Dari Hati, untuk <b>Dila Taha</b> 💜</p>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const loginBox = document.getElementById("loginBox");
+      const mainPage = document.getElementById("mainPage");
+      const loginBtn = document.getElementById("loginBtn");
+      const errorMsg = document.getElementById("errorMsg");
+      const username = document.getElementById("username");
+      const password = document.getElementById("password");
+
+      const loveBtn = document.getElementById("loveBtn");
+      const messageBox = document.getElementById("message");
+      const typeText = document.getElementById("typeText");
+      const canvas = document.getElementById("heartsCanvas");
+      const ctx = canvas.getContext("2d");
+      const spotifyFrame = document.getElementById("spotifyFrame");
+
+      // === GANTI LAGU DI SINI ===
+      const spotifyLink = "https://open.spotify.com/embed/track/5WOSNVChcadlsCRiqXE45K?utm_source=generator";
+
+      // === LOGIN VALIDASI ===
+      const correctUser = "dandydila";
+      const correctPass = "dandysayangdila"; // ubah password di sini
+
+      loginBtn.addEventListener("click", () => {
+        if (username.value.toLowerCase() === correctUser && password.value === correctPass) {
+          loginBox.style.display = "none";
+          mainPage.style.display = "block";
+          spotifyFrame.src = spotifyLink;
+        } else {
+          errorMsg.textContent = "Nama atau password salah 💔";
+        }
+      });
+
+      // === ANIMASI HATI ===
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const hearts = [];
+
+      class Heart {
+        constructor() {
+          this.x = Math.random() * canvas.width;
+          this.y = Math.random() * canvas.height - canvas.height;
+          this.size = Math.random() * 20 + 10;
+          this.speed = Math.random() * 1 + 0.5;
+          const purples = ["#d1c4e9", "#ce93d8", "#ba68c8", "#9c27b0", "#7b1fa2"];
+          this.color = purples[Math.floor(Math.random() * purples.length)];
+        }
+        draw() {
+          ctx.font = `${this.size}px Arial`;
+          ctx.fillStyle = this.color;
+          ctx.fillText("💜", this.x, this.y);
+        }
+        update() {
+          this.y += this.speed;
+          if (this.y > canvas.height + 20) {
+            this.y = -20;
+            this.x = Math.random() * canvas.width;
+          }
+        }
+      }
+
+      for (let i = 0; i < 60; i++) hearts.push(new Heart());
+
+      function animateHearts() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        hearts.forEach(h => { h.update(); h.draw(); });
+        requestAnimationFrame(animateHearts);
+      }
+      animateHearts();
+
+      // === TEKS MENGETIK ===
+      const loveMessage = [
+        "Hai Dila Taha 💜",
+        "01-09-24 ✨",
+        "thanks for everything 💫",
+        "Makasih udah jadi bagian terbaik dalam hidupku 💞"
+      ];
+
+      let index = 0, charIndex = 0;
+
+      function typeEffect() {
+        if (index < loveMessage.length) {
+          if (charIndex < loveMessage[index].length) {
+            typeText.textContent += loveMessage[index].charAt(charIndex);
+            charIndex++;
+            setTimeout(typeEffect, 60);
+          } else {
+            typeText.textContent += "\n\n";
+            index++;
+            charIndex = 0;
+            setTimeout(typeEffect, 800);
+          }
+        }
+      }
+
+      loveBtn.addEventListener("click", () => {
+        messageBox.classList.remove("hidden");
+        loveBtn.style.display = "none";
+        typeEffect();
+      });
+
+      window.addEventListener("resize", () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      });
+    });
+  </script>
+</body>
+</html>
